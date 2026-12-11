@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04101a">
+<meta name="description" content="هوش مصنوعی و یادگیری ماشین — نقشه‌راه مرحله‌ای SACE با آزمون تشخیصی و مسیر ادامه.">
+<meta property="og:title" content="ARTIFICIAL INTELLIGENCE | SACE Roadmap">
+<meta property="og:description" content="این مسیر برای کسی است که از صفر شروع می‌کند و می‌خواهد در دورهٔ AI واقعاً «بسازد»، نه فقط اسم مدل‌ها را حفظ کند. از پایتون و داده تا ریاضی به‌اندازهٔ ">
+<meta property="og:url" content="https://shaiinarab.github.io/sace-roadmap-ai/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://shaiinarab.github.io/sace-roadmap-ai/">
+<title>ARTIFICIAL INTELLIGENCE Roadmap | SACE — نقشهٔ مراحل</title>
+<style>
+:root{color-scheme:dark;--bg:#04101a;--panel:#0a1d2b;--panel2:#0e2738;--line:#1d3f52;--text:#eaf6ff;--muted:#93b1c4;--accent:#7fd1ff;--radius:20px;--ink:#04101a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:radial-gradient(ellipse at 84% 0%,#0e2738 0,transparent 36rem),radial-gradient(ellipse at 6% 42%,#0a1d2b 0,transparent 32rem),var(--bg);color:var(--text);font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,system-ui,sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.skip{position:absolute;top:-3rem;right:1rem;background:var(--accent);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:30}.skip:focus{top:12px}
+.top{border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);padding:8px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.top b{color:var(--accent);letter-spacing:.1em;direction:ltr}
+.header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,#04101a 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;direction:ltr;letter-spacing:.06em}
+.mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:11px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;text-align:right;direction:rtl}
+.navlinks{display:flex;gap:18px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.navlinks a:hover{color:var(--accent)}
+.nav-cta{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--accent);font-size:12px;white-space:nowrap}
+.hero{padding:64px 0 8px}
+.eyebrow{font:11px system-ui;letter-spacing:.18em;color:var(--accent);direction:ltr;text-align:right;margin:0}
+h1{font-size:clamp(30px,5.2vw,52px);line-height:1.35;margin:10px 0 14px}
+.hero-copy{color:var(--muted);max-width:780px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.pill{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 13px;font-size:12px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 30px}
+.cta{display:inline-block;background:var(--accent);color:var(--ink);font-weight:800;border-radius:12px;padding:11px 24px}
+.cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.section{padding:42px 0}
+.section.alt{background:color-mix(in srgb,var(--panel) 42%,transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,3.4vw,32px);margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:border-color .18s ease,transform .18s ease}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .num{font:700 12px system-ui;color:var(--accent);letter-spacing:.2em;direction:ltr;text-align:right}
+.card h3{margin:6px 0 8px;font-size:18px;line-height:1.5}
+.card p{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+.card ul{color:var(--muted);font-size:13px;padding-right:18px;margin:0}
+.card li{margin:4px 0}
+.lvl{display:inline-block;margin-top:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11px;color:var(--accent)}
+code{direction:ltr;display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12px;color:var(--accent)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:right;vertical-align:top}
+th{background:var(--panel2);color:var(--accent);font-weight:700}
+td{color:var(--muted)}tr:last-child td{border-bottom:0}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:0;list-style:none;margin:0}
+.sources a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}
+.sources a:hover{border-color:var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--accent)}
+@media(max-width:760px){
+  .navlinks{display:none}
+  .hero{padding:44px 0 4px}
+  .section{padding:32px 0}
+  .card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
+</style>
+<link rel="stylesheet" href="./assets/sace-pathway.css">
+</head>
+<body>
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+<div class="top"><span>SACE · هوش مصنوعی و یادگیری ماشین</span><b>sace-roadmap-ai</b></div>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#top"><span class="mark">◈</span><span>ARTIFICIAL<small>هوش مصنوعی و یادگیری ماشین</small></span></a>
+<nav class="navlinks"><a href="index.html">مسیر یادگیری</a><a href="index.html#projects">پروژه‌ها</a><a href="index.html#rules">قاعده‌ها</a><a href="index.html#sources">منابع</a></nav>
+<a class="nav-cta" href="https://github.com/Shaiinarab/sace-roadmap-ai">GitHub</a>
+</div></header>
+
+<nav class="sace-bar" aria-label="ناوبری مسیر"><a href="#start-here"><span class="n">01</span>شروع</a><a href="index.html"><span class="n">02</span>نقشه</a><a href="index.html#sace-diag"><span class="n">03</span>آزمون تشخیصی</a><a href="index.html#next-steps"><span class="n">04</span>ادامه</a><a href="index.html#sources"><span class="n">05</span>منابع</a></nav>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<p class="eyebrow">SACE ROADMAP · هوش مصنوعی و یادگیری ماشین</p>
+<h1>از داده تا مدل؛<br>از مدل تا سرویس.</h1>
+<p class="hero-copy">این مسیر برای کسی است که از صفر شروع می‌کند و می‌خواهد در دورهٔ AI واقعاً «بسازد»، نه فقط اسم مدل‌ها را حفظ کند. از پایتون و داده تا ریاضی به‌اندازهٔ نیاز، یادگیری نظارت‌شده، ارزیابی صادقانه، شبکهٔ عصبی، ترنسفورمر، RAG و عامل‌ها — و در پایان یک سرویس کوچک با ارزیابی قابل دفاع. همهٔ ابزارها آزاد و بیشترشان روی لپ‌تاپ معمولی اجرا می‌شوند.</p>
+<div class="pills"><span class="pill">Python</span><span class="pill">scikit-learn</span><span class="pill">PyTorch</span><span class="pill">Transformers</span><span class="pill">RAG</span><span class="pill">ارزیابی</span></div>
+<div class="actions"><a class="cta" href="#roadmap">شروع مسیر</a><a class="cta ghost" href="index.html#sace-diag">آزمون تشخیصی: جایت کجاست؟</a></div>
+</div></section>
+<section class="sace-start" id="start-here"><p class="sace-eyebrow">SACE START HERE</p><h2>قبل از شروع «هوش مصنوعی و یادگیری ماشین» — این‌ها را چک کن</h2><p class="sace-sub">این کارت نقطهٔ شروع صادقانهٔ مسیر است: اگر پیش‌نیازها را داری شروع کن، اگر نداری همین‌جا مسیر جایگزین را می‌بینی. بعد از آن یک آزمون تشخیصی پایین صفحه هست که جایت را دقیق می‌گوید.</p><ul class="sace-reqs"><li><b>پایتون در سطح مبتدی</b><span>متغیر، حلقه، تابع و خواندن خطا کافی است؛ اگر نداری، مرحلهٔ ۰۱ همان را پوشش می‌دهد.</span></li><li><b>یک لپ‌تاپ معمولی (بدون GPU)</b><span>مدل‌های کوچک و دادهٔ کوچک روی CPU اجرا می‌شوند؛ GPU لازم نیست.</span></li><li><b>ریاضی دبیرستان</b><span>مشتق و ماتریس را در مرحلهٔ ۰۲ شهودی مرور می‌کنی؛ نیازی به پیش‌خوانی سنگین نیست.</span></li><li><b>دسترسی به یک مجموعه‌دادهٔ آزاد</b><span>Kaggle یا UCI؛ دادهٔ شخصی و حساس لازم نیست.</span></li></ul><div class="sace-meta"><span class="sace-tag">۱۲ تا ۲۰ ساعت در مرحله</span><span class="sace-tag">خروجی: یک سرویس کوچک با ارزیابی</span><span class="sace-tag">بدون GPU هم قابل اجراست</span><span class="sace-tag">رایگان؛ روی همین دستگاه</span></div></section>
+
+<section class="section" id="roadmap"><div class="wrap">
+<h2>نقشهٔ مرحله‌به‌مرحله</h2>
+<p class="lead">هر مرحله یک خروجی قابل نشان دادن دارد. سطح هر کارت نوشته شده تا بدانی از کجا وارد شوی؛ اگر جا ماندی، آزمون تشخیصی پایین صفحه دقیقاً می‌گوید کدام مفهوم را باید اول رفع کنی.</p>
+<div class="grid"><article class="card"><span class="num">00</span><h3>AI، ML و LLM: مرزها را بشناس</h3><p>قبل از کد، باید بدانی کدام مسئله با ML حل می‌شود و کدام نه.</p><ul><li>تفاوت AI، یادگیری ماشین و مدل زبانی</li><li>نقش داده و برچسب؛ چه زمانی قاعده کافی است</li><li>قاعدهٔ مسیر: بدون ریاضی سنگین هم می‌شود شروع کرد، اما نه بدون ارزیابی</li></ul><span class="lvl">مبتدی</span></article><article class="card"><span class="num">01</span><h3>پایتون و ابزار داده</h3><p>داده را ببین، پاک کن و قابل فهم کن.</p><ul><li>venv/uv و محیط قابل تکرار</li><li>NumPy و pandas برای جدول واقعی</li><li>نمودار برای دیدن توزیع و ناهنجاری</li></ul><span class="lvl">مبتدی</span></article><article class="card"><span class="num">02</span><h3>ریاضی به اندازهٔ نیاز</h3><p>مشتق، ماتریس و احتمال — شهودی، نه اثباتی.</p><ul><li>بردار/ماتریس و ضرب داخلی</li><li>مشتق و گرادیان: چرا مدل «یاد می‌گیرد»</li><li>احتمال، توزیع و بی‌قطعیت</li></ul><span class="lvl">مبتدی</span></article><article class="card"><span class="num">03</span><h3>یادگیری نظارت‌شده</h3><p>اول یک baseline ساده، بعد پیچیدگی.</p><ul><li>رگرسیون، درخت و جنگل تصادفی</li><li>split درست و baseline بی‌معرفت</li><li>تنظیم فراپارامتر به‌اندازهٔ نیاز</li></ul><span class="lvl">مبتدی تا میانی</span></article><article class="card"><span class="num">04</span><h3>ارزیابی و دام‌ها</h3><p>اینجا مسیر واقعی از «دموی قشنگ» جدا می‌شود.</p><ul><li>نشت داده (leakage) و چگونه رخ می‌دهد</li><li>بی‌توازنی کلاس و انتخاب معیار</li><li>اعتبارسنجی متقابل، فاصلهٔ اطمینان و گزارش</li></ul><span class="lvl">میانی</span></article><article class="card"><span class="num">05</span><h3>شبکهٔ عصبی از پایه</h3><p>پرسپترون تا backprop در یک نمونهٔ کوچک.</p><ul><li>لایه، تابع فعال‌سازی و تلفات</li><li>گرادیان کاهشی و نرخ یادگیری</li><li>PyTorch: آموزش یک مدل کوچک تا همگرایی</li></ul><span class="lvl">میانی</span></article><article class="card"><span class="num">06</span><h3>ترنسفورمر و مدل‌های زبانی</h3><p>توکن، توجه و چرا مدل زبانی «متوجه» نمی‌شود.</p><ul><li>توکن‌سازی و پنجرهٔ زمینه</li><li>self-attention به زبان ساده</li><li>fine-tune سبک و prompt منظم</li></ul><span class="lvl">میانی تا پیشرفته</span></article><article class="card"><span class="num">07</span><h3>RAG و عامل‌ها</h3><p>مدل به‌تنهایی نمی‌داند؛ ابزار و بازیابی را اضافه کن.</p><ul><li>embedding و ذخیره‌سازی برداری</li><li>بازیابی، رتبه‌بندی و نقل‌قول منبع</li><li>tool calling، حلقهٔ عامل و مرز ایمنی</li></ul><span class="lvl">پیشرفته</span></article><article class="card"><span class="num">08</span><h3>استقرار، هزینه و ایمنی</h3><p>مدل بدون پایش، یک ریسک است.</p><ul><li>اجرای محلی (Ollama/llama.cpp) در برابر API</li><li>هزینه، تأخیر و انتخاب مدل</li><li>ارزیابی پیوسته، حریم داده و مرز ادعا</li></ul><span class="lvl">پیشرفته</span></article><article class="card"><span class="num">CAP</span><h3>پروژهٔ پایانی: سرویس کوچک با ارزیابی</h3><p>یک قابلیت واقعی، یک مجموعهٔ آزمون، یک گزارش.</p><ul><li>تعریف مسئله و معیار موفقیت</li><li>مدل + بازیابی + رابط ساده</li><li>گزارش ارزیابی با خطاها و محدودیت‌ها</li></ul><span class="lvl">پایانی</span></article></div>
+</div></section><p class="muted" style="margin:2rem 0"><a href="index.html">← برگشت به صفحهٔ اصلی مسیر</a> · <a href="index.html#sace-diag">آزمون تشخیصی</a> · <a href="index.html#next-steps">ادامهٔ مسیر</a></p></main>
+
+<footer><div class="wrap">
+<p><b>SACE · هوش مصنوعی و یادگیری ماشین</b> — بخشی از اکوسیستم یادگیری انجمن علمی مهندسی کامپیوتر. وضعیت برنامه پیشنهادی است و تصویب رسمی نیست.</p>
+<p><a href="https://shaiinarab.github.io/sace-hub/programs/">همهٔ مسیرها</a> · <a href="https://shaiinarab.github.io/sace-hub/">هاب SACE</a> · <a href="https://github.com/Shaiinarab/sace-roadmap-ai">مخزن</a></p>
+</div></footer>
+<script>window.SACE_DIAG={"title": "آزمون تشخیصی مسیر — اول جایت را پیدا کن، بعد شروع کن", "intro": "به هر مرحله‌ای که بلد نیستی صادقانه «نمی‌دانم» بزن. نتیجه می‌گوید: تازه شروع می‌کنی، وسط مسیری، در آخرین ایستگاهی، یا روی یک مفهوم مشخص گیر کرده‌ای — و دقیقاً همان مفهوم کجاست.", "stages": [{"num": "00", "title": "AI، ML و LLM", "qs": [{"q": "مدل زبانی در چه چیزی خوب نیست؟", "opts": ["استدلال ریاضی چندمرحله‌ای بدون ابزار", "ترجمهٔ متن کوتاه", "تولید متن روان", "خلاصه‌سازی متن داده‌شده"], "a": 0, "concept": "مرزهای مدل زبانی"}, {"q": "مهم‌ترین دارایی یک پروژهٔ ML چیست؟", "opts": ["الگوریتم پیشرفته", "دادهٔ درست و برچسب قابل اعتماد", "فریم‌ورک جدید", "GPU قوی‌تر"], "a": 1, "concept": "نقش داده"}]}, {"num": "01", "title": "پایتون و ابزار داده", "qs": [{"q": "برای تکرارپذیری محیط پایتون چه می‌کنی؟", "opts": ["نصب سراسری با pip", "محیط مجازی و فایل قفل وابستگی", "کپی دستی پکیج‌ها", "اجرای مستقیم در سیستم"], "a": 1, "concept": "محیط قابل تکرار"}]}, {"num": "02", "title": "ریاضی مورد نیاز", "qs": [{"q": "گرادیان کاهشی بر چه چیزی حرکت می‌کند؟", "opts": ["روی داده‌ها", "روی وزن‌ها در جهت کاهش خطا", "روی برچسب‌ها", "روی نرخ یادگیری"], "a": 1, "concept": "گرادیان و آموزش"}]}, {"num": "03", "title": "یادگیری نظارت‌شده", "qs": [{"q": "اولین کار در یک مسئلهٔ جدید چیست؟", "opts": ["آموزش شبکهٔ عمیق", "ساخت baseline ساده", "جمع‌آوری دادهٔ بیشتر", "تنظیم فراپارامتر"], "a": 1, "concept": "baseline"}]}, {"num": "04", "title": "ارزیابی و دام‌ها", "qs": [{"q": "اگر دقت روی آموزش ۹۹٪ و روی آزمون ۶۰٪ باشد؟", "opts": ["مدل عالی است", "نشت داده یا overfit را بررسی کن", "داده کم است، مهم نیست", "معیار را عوض کن"], "a": 1, "concept": "overfit و leakage"}, {"q": "در دادهٔ بی‌توازن شدید کدام معیار بهتر است؟", "opts": ["Accuracy", "F1 یا recall با AUC", "MSE", "R²"], "a": 1, "concept": "انتخاب معیار"}]}, {"num": "05", "title": "شبکهٔ عصبی", "qs": [{"q": "backpropagation چه چیزی را محاسبه می‌کند؟", "opts": ["خروجی نهایی", "گرادیان خطا نسبت به وزن‌ها", "نرخ یادگیری", "تعداد لایه"], "a": 1, "concept": "گرادیان"}]}, {"num": "06", "title": "ترنسفورمر و LLM", "qs": [{"q": "attention چه کاری می‌کند؟", "opts": ["متن را ترجمه می‌کند", "وزن ارتباط توکن‌ها را می‌سازد", "مدل را فشرده می‌کند", "داده را پاک می‌کند"], "a": 1, "concept": "self-attention"}]}, {"num": "07", "title": "RAG و عامل‌ها", "qs": [{"q": "مزیت اصلی RAG چیست؟", "opts": ["مدل بزرگ‌تر می‌شود", "پاسخ به منبع قابل بررسی گره می‌خورد", "نیاز به ارزیابی را حذف می‌کند", "هزینه را صفر می‌کند"], "a": 1, "concept": "بازیابی و استناد"}, {"q": "خطر اصلی یک عامل با دسترسی ابزار چیست؟", "opts": ["کند بودن", "اجرای عمل ناخواسته بدون تأیید", "پرامپت طولانی", "نصب پکیج"], "a": 1, "concept": "مرز ایمنی عامل"}]}, {"num": "08", "title": "استقرار و ایمنی", "qs": [{"q": "قبل از فرستادن دادهٔ کاربر به یک API بیرونی چه می‌کنی؟", "opts": ["مستقیم می‌فرستی", "داده را گمنام و سیاست نگه‌داری را بررسی می‌کنی", "فقط لاگ می‌گیری", "هیچ کاری لازم نیست"], "a": 1, "concept": "حریم داده"}]}, {"num": "CAP", "title": "پروژهٔ پایانی", "qs": [{"q": "قابل دفاع‌ترین گزارش چه چیزی دارد؟", "opts": ["فقط عدد دقت", "معیار، مجموعهٔ آزمون و فهرست خطاها", "اسکرین‌شات مدل", "نمودار زیبا"], "a": 1, "concept": "گزارش ارزیابی"}]}], "nextLinks": [{"t": "مسیر MLOps و استقرار", "href": "https://shaiinarab.github.io/sace-roadmap-special-ops/", "d": "از نوت‌بوک به سرویس پایدار: کانتینر، پایش و CI."}, {"t": "مسیر ابر و زیرساخت", "href": "https://shaiinarab.github.io/sace-roadmap-cloud/", "d": "مدل را کجا اجرا کنی و چطور هزینه را کنترل کنی."}, {"t": "مسیر دادهٔ زیستی", "href": "https://shaiinarab.github.io/sace-roadmap-bioinformatics/", "d": "همان روش‌ها روی دادهٔ زیستی، با مرز اخلاقی روشن."}, {"t": "کارگاه AI روزمره", "href": "https://shaiinarab.github.io/sace-roadmap-everyday-ai/", "d": "استفادهٔ مسئولانه از مدل‌ها در کار واقعی."}]};</script><script src="./assets/sace-diag.js"></script></body>
+</html>
