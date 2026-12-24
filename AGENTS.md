@@ -10,7 +10,7 @@ verified: 2026-12-11
 
 # ARTIFICIAL INTELLIGENCE Roadmap | SACE — agent instructions
 
-Repo `sace-roadmap-ai` (folder `roadmaps/ai-roadmap/`, independent git clone — the Uni
+Repo `sace-roadmap-ai` (folder `association/roadmaps/ai-roadmap/`, independent git clone — the Uni
 workspace is not one repo, so there is no workspace-level undo here).
 
 ## Read first (pointers, do not rediscover)
