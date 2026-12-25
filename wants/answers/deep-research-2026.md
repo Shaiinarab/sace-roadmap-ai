@@ -153,3 +153,14 @@ https://shaiinarab.github.io/sace-roadmap-ai/ در ابزار مرور این ب
 تمام منابع در ۲۰۲۶-۱۲-۲۵ بررسی شدند؛ وضعیت دسترسی از ایران برای سرویس‌های میزبانی‌شده OPEN است.
 
 **وضعیت:** گزارش پژوهشی تکمیل است. اصلاح shared diagnostic engine، self-contained کردن AGENTS/SIDEWAYS/llms، CPU-path audit و بررسی HTTP لینک‌ها کارهای پیاده‌سازی جداگانه‌اند.
+
+
+## Implementation follow-up (2026-12-25)
+
+- Replaced the shared diagnostic renderer's innerHTML interpolation with createElement/textContent and HTTPS/same-origin URL validation.
+- Rephrased the result as a suggested starting point and separated other missed stages from prerequisite gaps.
+- Added aria-live to the diagnostic root and clarified CPU/local versus optional cloud compute in the landing copy.
+- Added TypeScript 7.1.2 strict JSDoc checking, a typed diagnostic contract, a structural validator and PR CI.
+- Rewrote AGENTS.md as repository-local instructions; corrected SIDEWAYS.md canonical links and llms.txt project identity.
+
+The new type-check and validator are pending GitHub Actions on the PR branch. Live Pages HTTP and downstream synchronization of copied diagnostic assets remain OPEN.
