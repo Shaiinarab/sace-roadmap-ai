@@ -22,7 +22,7 @@ if (!match) {
   }
 
   if (config) {
-    assert(typeof config.title === "string" && config.title.trim(), "diagnostic title is required");
+    assert(Boolean(stagesMatch), "stages.html: diagnostic configuration not found");\n    if (stagesMatch) {\n      try {\n        const stagesConfig = JSON.parse(stagesMatch[1]);\n        assert(JSON.stringify(config) === JSON.stringify(stagesConfig), "index.html and stages.html diagnostic configurations must match");\n      } catch {\n        errors.push("stages.html: diagnostic configuration is not valid JSON");\n      }\n    }\n    assert(typeof config.title === "string" && config.title.trim(), "diagnostic title is required");
     assert(typeof config.intro === "string" && config.intro.trim(), "diagnostic introduction is required");
     assert(Array.isArray(config.stages) && config.stages.length === 10, "expected ten orientation stages");
 
@@ -69,7 +69,7 @@ assert(engine.includes("textContent") && engine.includes("safeHref"), "diagnosti
 assert(!engine.includes("مسلط") && !engine.includes("mastered"), "diagnostic result must not claim mastery");
 assert(engine.includes("نقطه شروع پیشنهادی"), "diagnostic result must be described as a starting-point suggestion");
 assert(!engine.includes("حفره‌های پیش‌نیاز"), "future missed stages must not be mislabeled as prerequisite gaps");
-assert(html.includes("بدون API پولی") || html.includes("compute ابری اختیاری"), "landing page must distinguish local learning from optional cloud compute");
+assert(html.includes("بدون API پولی") || html.includes("compute ابری اختیاری"), "landing page must distinguish local learning from optional cloud compute");\nassert(!html.includes("جایت را دقیق می‌گوید") && !html.includes("دقیقا می‌گوید"), "landing page must not promise exact placement");\nassert(!stagesHtml.includes("جایت را دقیق می‌گوید") && !stagesHtml.includes("دقیقا می‌گوید"), "stages page must not promise exact placement");
 
 if (errors.length) {
   console.error("Diagnostic validation failed with " + errors.length + " issue(s):");
