@@ -8,11 +8,14 @@
   const root = document.getElementById("sace-diag");
   if (!cfg || !root || !Array.isArray(cfg.stages) || cfg.stages.length === 0) return;
 
+  const config = cfg;
+  const container = root;
+
   /** @type {Record<string, number>} */
   const answers = {};
   /** @type {Array<{stageIndex: number, question: SaceQuestion}>} */
   const items = [];
-  cfg.stages.forEach(function (stage, stageIndex) {
+  config.stages.forEach(function (stage, stageIndex) {
     stage.qs.forEach(function (question) {
       items.push({ stageIndex: stageIndex, question: question });
     });
@@ -84,7 +87,7 @@
       return;
     }
 
-    const stage = cfg.stages[item.stageIndex];
+    const stage = config.stages[item.stageIndex];
     if (!stage) {
       finished = true;
       renderResult();
@@ -95,12 +98,12 @@
     const currentAnswer = answers[key];
     const percent = Math.round((index / items.length) * 100);
 
-    root.replaceChildren();
+    container.replaceChildren();
 
     const eyebrow = textElement("p", "sace-eyebrow", "SACE SELF-CHECK · " + fa(index + 1) + " / " + fa(items.length));
-    const heading = textElement("h2", "", cfg.title);
+    const heading = textElement("h2", "", config.title);
     heading.tabIndex = -1;
-    const intro = textElement("p", "sace-sub", cfg.intro);
+    const intro = textElement("p", "sace-sub", config.intro);
 
     const progress = document.createElement("div");
     progress.className = "bar";
@@ -180,15 +183,16 @@
       "سوال " + fa(index + 1) + " از " + fa(items.length) + "؛ نتیجه فقط نقطه شروع پیشنهادی است، نه سنجش رسمی تسلط."
     ));
 
-    root.append(eyebrow, heading, intro, progress, questionCard, nav);
+    container.append(eyebrow, heading, intro, progress, questionCard, nav);
     heading.focus({ preventScroll: true });
   }
 
   function renderResult() {
+    /** @type {Array<{stage: SaceStage, right: number, total: number, passedAllItems: boolean, firstMiss: string | null}>} */
     const perStage = [];
     let itemOffset = 0;
 
-    cfg.stages.forEach(function (stage) {
+    config.stages.forEach(function (stage) {
       let right = 0;
       /** @type {string | null} */
       let firstMiss = null;
@@ -228,7 +232,7 @@
       detail = "این پیشنهاد بر اساس چند پرسش کوتاه است، نه آزمون استاندارد یا تخمین قطعی توانایی. اگر تجربه قبلی داری، می‌توانی با مرور منابع و خروجی واقعی خودت نقطه شروع را بازبینی کنی.";
     }
 
-    root.replaceChildren();
+    container.replaceChildren();
     const eyebrow = textElement("p", "sace-eyebrow", "SACE SELF-CHECK · RESULT");
     const heading = textElement("h2", "", "پیشنهاد نقطه شروع");
     heading.tabIndex = -1;
@@ -270,7 +274,7 @@
 
     const links = document.createElement("div");
     links.className = "sace-links";
-    (cfg.nextLinks || []).forEach(function (link) {
+    (config.nextLinks || []).forEach(function (link) {
       const href = safeHref(link.href);
       if (!href) return;
       const anchor = document.createElement("a");
@@ -294,7 +298,7 @@
       render();
     }));
     resultCard.append(nav);
-    root.append(eyebrow, heading, resultCard);
+    container.append(eyebrow, heading, resultCard);
     heading.focus({ preventScroll: true });
   }
 
