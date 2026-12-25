@@ -85,6 +85,11 @@
     }
 
     const stage = cfg.stages[item.stageIndex];
+    if (!stage) {
+      finished = true;
+      renderResult();
+      return;
+    }
     const question = item.question;
     const key = "q" + index;
     const currentAnswer = answers[key];
@@ -185,6 +190,7 @@
 
     cfg.stages.forEach(function (stage) {
       let right = 0;
+      /** @type {string | null} */
       let firstMiss = null;
       stage.qs.forEach(function (question) {
         if (answers["q" + itemOffset] === question.a) {
@@ -262,28 +268,22 @@
     });
     resultCard.append(stageList);
 
-    const safeLinks = (cfg.nextLinks || []).map(function (link) {
-      return { link: link, href: safeHref(link.href) };
-    }).filter(function (entry) {
-      return entry.href !== null;
+    const links = document.createElement("div");
+    links.className = "sace-links";
+    (cfg.nextLinks || []).forEach(function (link) {
+      const href = safeHref(link.href);
+      if (!href) return;
+      const anchor = document.createElement("a");
+      anchor.className = "sace-link";
+      anchor.href = href;
+      anchor.rel = "noopener noreferrer";
+      anchor.append(
+        textElement("b", "", link.t),
+        textElement("span", "", link.d)
+      );
+      links.append(anchor);
     });
-
-    if (safeLinks.length > 0) {
-      const links = document.createElement("div");
-      links.className = "sace-links";
-      safeLinks.forEach(function (entry) {
-        const anchor = document.createElement("a");
-        anchor.className = "sace-link";
-        anchor.href = entry.href;
-        anchor.rel = "noopener noreferrer";
-        anchor.append(
-          textElement("b", "", entry.link.t),
-          textElement("span", "", entry.link.d)
-        );
-        links.append(anchor);
-      });
-      resultCard.append(links);
-    }
+    if (links.childElementCount > 0) resultCard.append(links);
 
     const nav = document.createElement("div");
     nav.className = "sace-nav";
