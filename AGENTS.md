@@ -1,47 +1,49 @@
----
-type: AgentInstructions
-okf_version: "0.3"
-title: ARTIFICIAL INTELLIGENCE Roadmap | SACE — agent instructions
-description: Per-repo agent harness for sace-roadmap-ai (Uni roadmap folder ai-roadmap). Pointer-style; the Uni spine at ../../AGENTS.md and the sace-roadmap skill hold the standards.
-tags: [sace, uni, instructions, okf, ai-roadmap]
-status: active
-verified: 2026-12-11
----
+# AGENTS.md — SACE AI roadmap
 
-# ARTIFICIAL INTELLIGENCE Roadmap | SACE — agent instructions
+## Project identity
 
-Repo `sace-roadmap-ai` (folder `association/roadmaps/ai-roadmap/`, independent git clone — the Uni
-workspace is not one repo, so there is no workspace-level undo here).
+Independent SACE student-learning initiative. This repository does not represent Zand Institute or another institution.
 
-## Read first (pointers, do not rediscover)
+## Runtime and architecture
 
-- `../../AGENTS.md` — Uni spine: pathway standard, fonts standard, file/git safety.
-- `../../README.md` — taxonomy authority (naming `sace-<kind>-<subject>`).
-- `../../docs/2026-12-11-sace-status.md` — live state + checks actually run.
-- `../../wants/wants.md` — things the owner must supply; never invent them.
-- `../../.agents/skills/sace-roadmap/SKILL.md` — the sace-roadmap skill.
+- Static Persian RTL website, published by GitHub Pages.
+- index.html and stages.html are the site pages.
+- assets/sace-diag.js is the shared diagnostic engine source for this roadmap family.
+- assets/sace-pathway.css and assets/fonts.css provide the shared visual system and local fonts.
+- No backend, Go server or htmx fragment endpoint exists. Do not add Go/htmx merely to standardize technology across repositories.
+- TypeScript 7 is used only for strict type-checking of the shared browser JavaScript; runtime remains static browser JS.
 
-## Local shape (verified 2026-12-11)
+## Build and verification
 
-- `index.html` (title above), `stages.html`, `README.md`, `assets/sace-pathway.css`.
-## Standards that apply here
+```bash
+npm ci
+npm run check
+python3 -m http.server 8000
+```
 
-- Pathway chrome: `.sace-bar`, `.sace-start`, `#sace-diag`, `#next-steps`, plus `stages.html`.
-- Fonts: self-hosted Vazirmatn — `assets/fonts.css` linked in `index.html` AND
-  `stages.html` immediately BEFORE `sace-pathway.css`; canonical copy is
-  `../zand-researcher/`. No CDN-only Persian fonts, no named-stack-only hope.
-- Humanized Persian, level-banded beginner → mid → final; diagnostic places, never gates.
+GitHub Pages copies committed static files. CI runs type-checking and diagnostic-configuration validation before deployment.
 
-## Safety (full rules in ../../AGENTS.md)
+## Diagnostic integrity
 
-- Never hard-delete; never bulk `sed -i`; `write_file` replaces whole files —
-  append via str_replace/python and `wc -l` after.
-- Never print tokens/`.env` values. Push only on explicit ask, small commits, no force-push.
-- `media/technofan/` (Uni root) belongs to another agent: top-level `ls` only.
+- This is a short orientation self-check, not a standardized test, psychometric CAT, placement certification or CEFR assessment.
+- A correct answer to one question does not prove mastery of a stage.
+- Results must be phrased as a suggested starting point and topics to review.
+- Keep the question configuration in index.html synchronized with the engine contract.
+- Render untrusted/configured text with textContent/createElement; do not interpolate it into innerHTML.
+- Accept only same-origin links or HTTPS external links. Do not open unsafe schemes.
+- Preserve keyboard operation, aria-live announcements, visible focus and reduced-motion behavior.
 
-## Verify (only what you touched)
+## Curriculum and compute
 
-- Live: `curl --noproxy '*' -s https://shaiinarab.github.io/sace-roadmap-ai/assets/fonts.css`
-  and one `.woff2` → 200; confirm the fonts.css link is in the live HTML.
-- Frontmatter: every concept `.md` needs parseable YAML + non-empty `type`.
-- Report honestly what ran and what did not.
+- The path must have a CPU/local route; cloud compute and hosted APIs are optional and quota-limited.
+- Do not claim free GPU, unlimited hosted access or region availability without a dated source.
+- Model weights, datasets and software packages have separate licenses.
+- Do not upload secrets, private data or confidential student work to public AI services.
+
+## Shared assets
+
+Other SACE roadmaps may carry copied versions of assets/sace-diag.js. When changing this canonical engine, document the version and list downstream repositories that need synchronization. Do not assume copies update automatically.
+
+## Wants workflow
+
+Before working on a wants item, read this file, README.md, AI-LEARNING.md and wants/README.md. Claim one open item, write only to its target_path, cite primary sources with URLs and access dates, and mark unverified access/cost as OPEN. Update wants.json and wants/README.md only after acceptance criteria are met.
