@@ -29,7 +29,7 @@
       "id": "deep-research-2026",
       "type": "deep-research",
       "priority": "high",
-      "status": "claimed",
+      "status": "filled",
       "title": "Deep research: AI and machine learning in 2026 for Iranian students",
       "question": "Research the 2026 state of AI and machine learning for an Iranian university student with no credit card and no KYC. Map: (a) the 10 highest-value free/accessible resources (courses, docs, tools, communities) with URLs and access dates; (b) what changed since 2024 (new tools, standards, libraries, models); (c) dead links or outdated stages in https://shaiinarab.github.io/sace-roadmap-ai/; (d) the minimum project portfolio that proves real skill; (e) 5 creative ways AI can guide learning without replacing thinking.",
       "target_path": "wants/answers/deep-research-2026.md",
@@ -40,9 +40,24 @@
         "At least 5 concrete proposed changes cite a file or section in this repo"
       ],
       "sources_required": true,
-      "filled_by": null,
-      "filled_at": null,
-      "evidence": [],
+      "filled_by": "GPT-6 via GitHub and web research",
+      "filled_at": "2026-12-25",
+      "evidence": [
+        "https://github.com/microsoft/AI-For-Beginners",
+        "https://github.com/microsoft/AI-For-Beginners/blob/main/study_guide.md",
+        "https://course.fast.ai/",
+        "https://huggingface.co/learn",
+        "https://huggingface.co/learn/agents-course",
+        "https://docs.pytorch.org/tutorials/",
+        "https://scikit-learn.org/stable/user_guide.html",
+        "https://www.kaggle.com/learn",
+        "https://research.google.com/colaboratory/faq.html",
+        "https://docs.ollama.com/quickstart",
+        "https://github.com/ggml-org/llama.cpp",
+        "https://cs329z.stanford.edu/",
+        "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+        "https://modelcontextprotocol.org/specification/2026-07-28/basic"
+      ],
       "claimed_by": "GPT-6 via GitHub and web research"
     },
     {
